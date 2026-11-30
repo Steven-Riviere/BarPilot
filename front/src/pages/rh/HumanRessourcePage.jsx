@@ -82,11 +82,11 @@ const HumanRessourcePage = () => {
                 <div className="w-[120px]" />
             </div>
 
-            <div className="overflow-x-auto border rounded-xl shadow">
+            <div className="max-h-[700px] overflow-y-auto overflow-x-auto border rounded-xl shadow">
 
                 <table className="min-w-full bg-white">
 
-                    <thead className="bg-gray-100 text-center">
+                    <thead className="bg-gray-100 text-center sticky top-0 z-10">
                         <tr>
                             <th className="p-3">Nom</th>
                             <th className="p-3">Email</th>
