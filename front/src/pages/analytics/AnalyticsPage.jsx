@@ -105,11 +105,11 @@ export default function AnalyticsPage() {
         <div className="mx-auto max-w-7xl space-y-6 p-6">
             <div>
                 <h1 className="text-2xl font-bold text-slate-800">
-                    Performance de l'activité
+                    Suivi de l'activité
                 </h1>
 
                 <p className="mt-1 text-sm text-slate-500">
-                    Suivez les résultats financiers et opérationnels de vos établissements.
+                    Consultez les indicateurs clés et suivez l'activité de vos établissements.
                 </p>
             </div>
 

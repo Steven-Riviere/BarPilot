@@ -16,8 +16,7 @@ export default function IncomeByChart({ data = [], onClick }) {
     );
 
     return (
-        <section className="flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:shadow-md">
-            <div className="mb-6 flex items-center justify-between gap-4">
+            <section className="flex h-[600px] min-h-0 flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:shadow-md">            <div className="mb-6 flex items-center justify-between gap-4">
                 <div>
                     <h2 className="text-lg font-bold text-slate-800">
                         CA par établissement
@@ -32,7 +31,7 @@ export default function IncomeByChart({ data = [], onClick }) {
                 </span>
             </div>
 
-            <div className="flex-1 pb-6">
+            <div className="min-h-0 flex-1 pb-6">
                 {topBars.length ? (
                     <div className="space-y-4">
                         {topBars.map((bar, index) => {

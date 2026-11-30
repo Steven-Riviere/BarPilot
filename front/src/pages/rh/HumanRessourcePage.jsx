@@ -68,12 +68,6 @@ const HumanRessourcePage = () => {
     return (
         <div className="mx-auto max-w-7xl space-y-6 p-6 text-center">
             <div className="flex items-center justify-between">
-                <button
-                    onClick={() => navigate("/dashboard")}
-                    className="px-4 py-2 rounded-lg border bg-gray-100 hover:bg-gray-200 transition text-sm"
-                >
-                    ← Admin Hub
-                </button>
 
                 <h1 className="text-2xl font-bold">
                     Gestion RH

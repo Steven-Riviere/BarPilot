@@ -1,16 +1,8 @@
-
 import { useState } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
 import apiFetch from "../../api/apiClient.js";
 
-import {
-    ROUTE_BARS,
-    ROUTE_BEERS,
-    ROUTE_ORDERS,
-    ROUTE_PAYMENTS,
-    ROUTE_TABLES,
-    ROUTE_USERS
-} from "../../constante.js";
+import {ROUTE_BARS,ROUTE_BEERS,ROUTE_ORDERS,ROUTE_PAYMENTS,ROUTE_TABLES,ROUTE_RH} from "../../constante.js";
 
 export default function NavBar({ user, onLogout }) {
     const navigate = useNavigate();
@@ -31,23 +23,21 @@ export default function NavBar({ user, onLogout }) {
 
     const navigationByRole = {
         ADMIN: [
-            { label: "Vue d'ensemble", icon: "⌂", path: "/dashboard" },
-            { label: "Analytics", icon: "▥", path: "/analytics" },
+            { label: "Suivi d'activité", icon: "▥", path: "/analytics" },
             { label: "Établissements", icon: "▣", path: ROUTE_BARS },
             { label: "Entrepôt", icon: "▤", path: "/stock" },
             { label: "Catalogue", icon: "🍺", path: ROUTE_BEERS },
             { label: "RH & Équipe", icon: "♙", path: "/rh" }
         ],
         GERANT: [
-            { label: "Analytics", icon: "▥", path: "/analytics" },
+            { label: "Suivi d'activité", icon: "▥", path: "/analytics" },
             { label: "Établissements", icon: "▣", path: ROUTE_BARS },
             { label: "Entrepôt", icon: "▤", path: "/stock" },
             { label: "Catalogue", icon: "🍺", path: ROUTE_BEERS },
             { label: "Commandes", icon: "▤", path: ROUTE_ORDERS }
         ],
         RH: [
-            { label: "Vue d'ensemble", icon: "⌂", path: "/dashboard" },
-            { label: "RH & Équipe", icon: "♙", path: ROUTE_USERS }
+            { label: "RH & Équipe", icon: "♙", path: ROUTE_RH }
         ],
         SERVEUR: [
             { label: "Commandes", icon: "▤", path: ROUTE_ORDERS },
@@ -120,7 +110,6 @@ export default function NavBar({ user, onLogout }) {
                         <NavLink
                             key={item.label}
                             to={item.path}
-                            end={item.path === "/dashboard"}
                             onClick={() => setMenuOpen(false)}
                             className={linkClass}
                         >
