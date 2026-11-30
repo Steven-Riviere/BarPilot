@@ -21,9 +21,18 @@ function generateName() {
   return `${randomFrom(firstNames)} ${randomFrom(lastNames)}`;
 }
 
+function generateSlug(value) {
+  return value
+  .normalize("NFD")
+  .replace(/[\u0300-\u036f]/g, "")
+  .toLowerCase()
+  .replace(/[^a-z0-9]+/g, "-")
+  .replace(/^-+|-+$/g, "");
+}
+
+
 const seedUser = async () => {
   try {
-    await User.destroy({ where: {} });
 
     const bars = await Bar.findAll({
       where: {
@@ -33,9 +42,7 @@ const seedUser = async () => {
     
     if (!bars.length) throw new Error("Aucun bar trouvé");
 
-    const users = [];
-
-    users.push(
+    const users = [
       {
         name: "Steven",
         email: "admin@example.com",
@@ -56,50 +63,58 @@ const seedUser = async () => {
         password: "rhPassword123",
         role: "RH",
         barId: null
-      },
-    );
-
+      }
+    ];
 
   // Equipes
-      bars.forEach((bar, index) => {
+  for (const bar of bars) {
+      const slug = generateSlug(bar.name);
 
-      // 1 barman
       users.push({
         name: generateName(),
-        email: `barman${index}@example.com`,
+        email: `barman-${slug}@example.com`,
         password: "password123",
         role: "BARMAN",
         barId: bar.id
       });
 
-      // 2 à 3 serveurs
       const nbServeurs = 2 + Math.floor(Math.random() * 2);
 
       for (let i = 0; i < nbServeurs; i++) {
         users.push({
           name: generateName(),
-          email: `serveur${index}_${i}@example.com`,
+          email: `serveur-${i + 1}-${slug}@example.com`,
           password: "password123",
           role: "SERVEUR",
           barId: bar.id
         });
       }
-    });
-
-    // hash + insert
-    for (const u of users) {
-      const hashed = await bcrypt.hash(u.password, 10);
-
-      await User.create({
-        ...u,
-        password: hashed,
-        active: true
-      });
     }
 
-    console.info("✅ Users seeded (équipes réalistes par bar)");
-  } catch (err) {
-    console.error("Seed user failed:", err);
+    let created = 0;
+
+    for (const userData of users) {
+      const existingUser = await User.findOne({
+        where: { email: userData.email }
+      });
+
+      if (!existingUser) {
+        const hashedPassword = await bcrypt.hash(userData.password, 10);
+
+        await User.create({
+          ...userData,
+          password: hashedPassword,
+          active: true
+        });
+
+        created++;
+      }
+    }
+
+    console.info(`Users seeded (${created} création(s), existants conservés)`);
+  } catch (error) {
+    console.error("Seed user failed:", error);
+    throw error;
   }
 };
 

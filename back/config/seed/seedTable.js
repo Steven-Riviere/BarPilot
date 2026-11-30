@@ -3,30 +3,38 @@ import Bar from "../../models/bar.js";
 
 const seedTable = async () => {
   try {
-    await Table.destroy({ where: {} });
     const bars = await Bar.findAll();
 
     if (!bars.length) {
       throw new Error("Aucun bar trouvé. Lance seedBar avant.");
     }
 
-    const tablesData = [];
+    let created = 0;
 
-    bars.forEach((bar) => {
-      tablesData.push(
-        { number: 1, barId: bar.id },
-        { number: 2, barId: bar.id },
-        { number: 3, barId: bar.id },
-        { number: 4, barId: bar.id },
-        { number: 5, barId: bar.id }
-      );
-    });
+    for (const bar of bars) {
+      for (let number = 1; number <= 5; number++) {
+        const existingTable = await Table.findOne({
+          where: { 
+            number, 
+            barId: bar.id }
+        });
 
-    await Table.bulkCreate(tablesData);
+        if (!existingTable) {
+          await Table.create({ 
+            number, 
+            barId: bar.id,
+            active: true 
+          });
 
-    console.info("Tables seeded (5 par bar)");
+          created++;
+        }
+      }
+    }
+
+    console.log(`Tables seeded (${created} création(s))`);
   } catch (error) {
-    console.error("Failed to seed tables:", error);
+    console.error("Error seeding tables:", error);
+    throw error;
   }
 };
 

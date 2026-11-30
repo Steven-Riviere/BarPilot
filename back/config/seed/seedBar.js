@@ -77,10 +77,20 @@ const barsData = [
 
 const seedBar = async () => {
   try {
-    await Bar.destroy({ where: {}, force: true });
-    await Bar.bulkCreate(barsData);
+    let created = 0;
 
-    console.info("✅ Bars seeded");
+    for(const barData of barsData) {
+      const existingBar = await Bar.findOne({ 
+        where: { name: barData.name } 
+      });
+
+      if (!existingBar) {
+        await Bar.create(barData);
+        created++;
+      }
+    }
+
+    console.info(`✅ Bars seeded (${created} création(s), existants conservés)`);
   } catch (error) {
     console.error("Failed to seed bars:", error);
   }

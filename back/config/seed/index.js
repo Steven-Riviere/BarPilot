@@ -7,17 +7,20 @@ import seedPermission from "./seedPermission.js";
 import seedUserPermissions from "./seedUserPermissions.js";
 import seedTable from "./seedTable.js";
 import seedCommande from "./seedCommande.js";
+import seedStockMovement from "./seedStockMovement.js";
 
 export async function seedDatabase() {
   await seedBar();
-  await seedUser();
   await seedPermission();
+  await seedUser();
   await seedUserPermissions();
 
   await seedBiere();
   await seedBarBiere();
   await seedTable();
 
-  await seedCommande(); 
   await seedPaiement();
+  await seedStockMovement();
+  await seedCommande(); 
+
 }

@@ -45,9 +45,15 @@ const bieresData = [
 
 const seedBiere = async () => {
   try {
-    await Biere.destroy({ where: {} });
-    
-    await Biere.bulkCreate(bieresData);
+    for (const biereData of bieresData) {
+      const existingBiere = await Biere.findOne({
+        where: { name: biereData.name }
+      });
+
+      if (!existingBiere) {
+        await Biere.create(biereData);
+      }
+    }
     console.info('✅ Bières créées avec succès !');
   } catch (error) {
     console.error('Failed to seed database:', error);

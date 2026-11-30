@@ -1,40 +1,48 @@
-import Bar from '../../models/bar.js';
-import Biere from '../../models/biere.js';
-import BarBiere from '../../models/barBiere.js';
+import BarBiere from "../../models/barBiere.js";
+import Bar from "../../models/bar.js";
+import Biere from "../../models/biere.js";
 
 const seedBarBiere = async () => {
   try {
-    await BarBiere.destroy({ where: {} });
-
     const bars = await Bar.findAll();
     const bieres = await Biere.findAll();
 
     if (!bars.length || !bieres.length) {
-      throw new Error("Bars ou bières manquants");
+      throw new Error("Bars ou bières introuvables");
     }
 
-    const data = [];
+    let created = 0;
 
     for (const bar of bars) {
       for (const biere of bieres) {
-        data.push({
-          barId: bar.id,
-          biereId: biere.id,
-          price: Math.floor(Math.random() * 4) + 4,
-          stock: bar.type === "WAREHOUSE"
-            ? 500
-            : Math.floor(Math.random() * 100),
-          active: true,
-          last_restock_at: new Date()
+        const existingStock = await BarBiere.findOne({
+          where: {
+            barId: bar.id,
+            biereId: biere.id
+          }
         });
+
+        if (!existingStock) {
+          const isWarehouse = bar.type === "WAREHOUSE";
+
+          await BarBiere.create({
+            barId: bar.id,
+            biereId: biere.id,
+            price: isWarehouse ? 0 : 5,
+            stock: 0,
+            active: true,
+            last_restock_at: null
+          });
+
+          created++;
+        }
       }
     }
 
-    await BarBiere.bulkCreate(data, { validate: true });
-
-    console.log("BarBiere seeded");
-  } catch (err) {
-    console.error("BarBiere seed error:", err);
+    console.log(`Stocks initialisés (${created} création(s))`);
+  } catch (error) {
+    console.error("Error seeding BarBiere:", error);
+    throw error;
   }
 };
 

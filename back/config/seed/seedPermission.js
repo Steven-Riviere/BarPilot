@@ -42,13 +42,23 @@ const permissionsData = [
 
 const seedPermissions = async () => {
   try {
-    await Permission.bulkCreate(permissionsData, {
-      ignoreDuplicates: true // évite les doublons
-    });
+    let created = 0;
 
-    console.log("Permissions seeded successfully.");
+    for (const permissionData of permissionsData) {
+      const existingPermission = await Permission.findOne({
+        where: { name: permissionData.name }
+      });
+
+      if (!existingPermission) {
+        await Permission.create(permissionData);
+        created++;
+      }
+    }
+
+    console.log(`Permissions seeded (${created} création(s), existantes conservées)`);
   } catch (error) {
     console.error("Error seeding permissions:", error);
+    throw error;
   }
 };
 
