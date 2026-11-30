@@ -32,6 +32,9 @@ export async function getGlobalIncome() {
 
 export async function getIncomeByBar() {
   const bars = await Bar.findAll({
+    where: {
+      type: "BAR"
+    },
     include: {
       model: Table,
       include: {
