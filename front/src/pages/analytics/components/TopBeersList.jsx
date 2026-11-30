@@ -6,15 +6,10 @@ export default function TopBeersList({ data = [], onClick }) {
     const medals = ["🥇", "🥈", "🥉"];
 
     return (
-        <section
-            onClick={onClick}
-            className={`rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:shadow-md ${
-                onClick ? "cursor-pointer hover:-translate-y-0.5" : ""
-            }`}
-        >
-            <div className="mb-6 flex items-start justify-between">
+        <section className="flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:shadow-md">
+            <div className="mb-6 flex items-center justify-between gap-4">
                 <div>
-                    <h2 className="text-base font-bold text-slate-800">
+                    <h2 className="text-lg font-bold text-slate-800">
                         Top des bières
                     </h2>
                     <p className="mt-1 text-sm text-slate-500">
@@ -22,49 +17,53 @@ export default function TopBeersList({ data = [], onClick }) {
                     </p>
                 </div>
 
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-50 text-lg">
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-amber-50 text-2xl">
                     🍺
                 </span>
             </div>
 
-            {topBeers.length ? (
-                <div className="space-y-3">
-                    {topBeers.map((beer, index) => (
-                        <div
-                            key={beer.biereId}
-                            className="flex items-center justify-between gap-3 rounded-xl bg-slate-50 p-3"
-                        >
-                            <div className="flex min-w-0 items-center gap-3">
-                                <span className="text-xl">
-                                    {medals[index]}
-                                </span>
+            <div className="flex-1 pb-6">
+                {topBeers.length ? (
+                    <div className="space-y-3">
+                        {topBeers.map((beer, index) => (
+                            <div
+                                key={beer.biereId}
+                                className="flex items-center justify-between gap-3 rounded-xl bg-slate-50 p-3"
+                            >
+                                <div className="flex min-w-0 items-center gap-3">
+                                    <span className="text-2xl">
+                                        {medals[index]}
+                                    </span>
 
-                                <span className="truncate text-sm font-semibold text-slate-700">
-                                    {beer.name}
-                                </span>
-                            </div>
+                                    <span className="truncate text-sm font-semibold text-slate-700">
+                                        {beer.name}
+                                    </span>
+                                </div>
 
-                            <div className="shrink-0 text-right">
-                                <p className="text-base font-bold text-slate-800">
-                                    {Number(beer.quantity_sold) || 0}
+                                <p className="shrink-0 mb-0 whitespace-nowrap text-sm font-bold text-slate-800">
+                                    {Number(beer.quantity_sold) || 0}{" "}
+                                    <span className="font-medium text-slate-400">
+                                        unités
+                                    </span>
                                 </p>
-                                <p className="text-xs text-slate-400">
-                                    unités
-                                </p>
                             </div>
-                        </div>
-                    ))}
-                </div>
-            ) : (
-                <p className="py-8 text-center text-sm text-slate-400">
-                    Aucune vente enregistrée
-                </p>
-            )}
+                        ))}
+                    </div>
+                ) : (
+                    <p className="py-8 text-center text-sm text-slate-400">
+                        Aucune vente enregistrée
+                    </p>
+                )}
+            </div>
 
-            <div className="mt-6 border-t border-slate-100 pt-4">
-                <span className="text-sm font-semibold text-[#A87519]">
+            <div className="mt-auto border-t border-slate-100 pt-4">
+                <button
+                    type="button"
+                    onClick={onClick}
+                    className="text-sm font-semibold text-[#A87519] transition hover:text-[#805713]"
+                >
                     Voir l'analyse des produits →
-                </span>
+                </button>
             </div>
         </section>
     );
