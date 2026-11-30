@@ -42,7 +42,7 @@ const BarsList = () => {
   }
 
   return (
-    <div>
+    <div className="mx-auto max-w-7xl space-y-6 p-6">
       <div className="flex justify-end mb-4">
         <Link to="/bars/new" className="inline-flex items-center gap-2 no-underline">
           <Button variant="add" className="hover:scale-110 transition-transform">

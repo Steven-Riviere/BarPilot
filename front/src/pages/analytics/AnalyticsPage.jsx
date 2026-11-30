@@ -102,21 +102,15 @@ export default function AnalyticsPage() {
     }
 
     return (
-        <div className="space-y-6 p-6">
-            <div className="flex items-center justify-between gap-4">
-                <button
-                    type="button"
-                    onClick={() => navigate("/dashboard")}
-                    className="rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50"
-                >
-                    ← Admin Hub
-                </button>
-
-                <h1 className="text-xl font-bold text-slate-800 sm:text-2xl">
-                    Analytics - Gérant
+        <div className="mx-auto max-w-7xl space-y-6 p-6">
+            <div>
+                <h1 className="text-2xl font-bold text-slate-800">
+                    Performance de l'activité
                 </h1>
 
-                <div className="w-[110px]" />
+                <p className="mt-1 text-sm text-slate-500">
+                    Suivez les résultats financiers et opérationnels de vos établissements.
+                </p>
             </div>
 
             <GlobalIncomeCard total={data.global.total} />
