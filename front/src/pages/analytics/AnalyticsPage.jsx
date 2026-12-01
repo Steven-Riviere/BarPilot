@@ -1,11 +1,12 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {getGlobalIncome,getIncomeByBar,getTopBeers,getSalesByPeriod,getStockUsage} from "../../api/apiAnalytics";
-import GlobalIncomeCard from "./components/GlobalIncomeCard";
-import IncomeByChart from "./components/IncomeByChart";
-import TopBeersList from "./components/TopBeersList";
-import SalesPeriodChart from "./components/SalesPeriodChart";
-import StockUsageChart from "./components/StockUsageChart";
+import GlobalIncomeCard from "./components/homeAnalytics/GlobalIncomeCard";
+import IncomeByChart from "./components/homeAnalytics/IncomeByChart";
+import TopBeersList from "./components/homeAnalytics/TopBeersList";
+import SalesPeriodChart from "./components/homeAnalytics/SalesPeriodChart";
+import StockUsageChart from "./components/homeAnalytics/StockUsageChart";
+import {ROUTE_ANALYTICS_ESTABLISHMENTS} from "../../constante.js";
 
 export default function AnalyticsPage() {
     const [data, setData] = useState(null);
@@ -118,7 +119,7 @@ export default function AnalyticsPage() {
             <div className="grid items-stretch gap-6 md:grid-cols-2">
                 <IncomeByChart
                     data={data.byBar}
-                    onClick={() => navigate("/bars")}
+                    onClick={() => navigate(ROUTE_ANALYTICS_ESTABLISHMENTS)}
                 />
 
                 <TopBeersList

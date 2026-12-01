@@ -28,21 +28,6 @@ export default function GlobalIncomeCard({ total = 0 }) {
                         Cumul des commandes finalisées aujourd'hui
                     </p>
                 </div>
-
-                <div className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.06] px-4 py-3">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-[#E9AE45]/15 text-2xl text-[#E9AE45]">
-                        ↗
-                    </div>
-
-                    <div>
-                        <p className="text-sm font-semibold text-white">
-                            Vue financière
-                        </p>
-                        <p className="text-xs text-slate-400">
-                            Performance du jour
-                        </p>
-                    </div>
-                </div>
             </div>
         </section>
     );

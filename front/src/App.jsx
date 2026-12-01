@@ -4,7 +4,7 @@ import LoginPage from "./pages/auth/LoginPage.jsx";
 import RegisterPage from "./pages/auth/RegisterPage.jsx";
 import ProtectedRoute from "./components/auth/ProtectedRoute.jsx";
 
-import {ROUTE_BARS, ROUTE_BEERS, ROUTE_ORDERS, ROUTE_PAYMENTS, ROUTE_TABLES, ROUTE_LOGIN, ROUTE_SIGNUP, ROUTE_BAR_EDIT, ROUTE_BAR_CREATE, ROUTE_BEER_EDIT,ROUTE_DASHBOARD,ROUTE_ANALYTICS,ROUTE_RH} from "./constante";
+import {ROUTE_BARS, ROUTE_BEERS, ROUTE_ORDERS, ROUTE_PAYMENTS, ROUTE_TABLES, ROUTE_LOGIN, ROUTE_SIGNUP, ROUTE_BAR_EDIT, ROUTE_BAR_CREATE, ROUTE_BEER_EDIT,ROUTE_DASHBOARD,ROUTE_ANALYTICS,ROUTE_RH, ROUTE_ANALYTICS_ESTABLISHMENTS} from "./constante";
 
 import AuthWatcher from "./AuthWatcher.jsx";
 import BarsList from "./pages/bars/BarsList.jsx";
@@ -15,6 +15,7 @@ import BeerEdit from "./pages/beers/BeerEdit.jsx";
 import DashboardPage from "./pages/DashboardPage.jsx";
 import AnalyticsPage from "./pages/analytics/AnalyticsPage.jsx";
 import HumanRessourcePage from "./pages/rh/HumanRessourcePage.jsx";
+import EstablishmentsAnalyticsPage from "./pages/analytics/EstablishmentsAnalyticsPage.jsx";
 
 import { useAuthContext } from "./context/useAuthContext";
 import { AuthProvider } from "./context/authContext";
@@ -77,6 +78,15 @@ function App() {
                         element={
                             <ProtectedRoute checkAuth={checkAuth}>
                                 <AnalyticsPage />
+                            </ProtectedRoute>
+                        }
+                    />
+
+                    <Route
+                        path={ROUTE_ANALYTICS_ESTABLISHMENTS}
+                        element={
+                            <ProtectedRoute checkAuth={checkAuth}>
+                                <EstablishmentsAnalyticsPage />
                             </ProtectedRoute>
                         }
                     />

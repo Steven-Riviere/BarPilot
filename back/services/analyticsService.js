@@ -82,14 +82,29 @@ export async function getGlobalIncome() {
     return { total };
 }
 
-export async function getIncomeByBar() {
+export async function getIncomeByBar(start, end) {
+    const orderWhere = {
+        status: "fini"
+    };
+    if (start || end) {
+        orderWhere.date = {};
+        if (start) {
+            orderWhere.date[Op.gte] = new Date(start);
+        }
+        if (end) {
+            orderWhere.date[Op.lt] = new Date(end);
+        }
+    }
+
     const bars = await Bar.findAll({
         where: { type: "BAR" },
         include: {
             model: Table,
             include: {
                 model: Commande,
-                attributes: ["price", "status"]
+                where: orderWhere,
+                required: false,
+                attributes: ["id", "price", "date", "status"]
             }
         }
     });
@@ -99,17 +114,20 @@ export async function getIncomeByBar() {
             (table) => table.Commandes || []
         ) || [];
 
-        const total = orders
-            .filter((order) => order.status === "fini")
-            .reduce(
-                (sum, order) => sum + (Number(order.price) || 0),
-                0
-            );
+        const total = orders.reduce(
+            (sum, order) => sum + (Number(order.price) || 0),
+            0
+        );
 
         return {
             barId: bar.id,
             name: bar.name,
-            total
+            total,
+            orderCount: orders.length,
+            orders: orders.map((order) => ({
+                date: order.date,
+                price: Number(order.price) ||0
+            }))
         };
     });
 }

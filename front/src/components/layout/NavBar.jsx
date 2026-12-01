@@ -2,7 +2,7 @@ import { useState } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
 import apiFetch from "../../api/apiClient.js";
 
-import {ROUTE_BARS,ROUTE_BEERS,ROUTE_ORDERS,ROUTE_PAYMENTS,ROUTE_TABLES,ROUTE_RH} from "../../constante.js";
+import {ROUTE_BARS,ROUTE_BEERS,ROUTE_ORDERS,ROUTE_PAYMENTS,ROUTE_TABLES,ROUTE_RH, ROUTE_ANALYTICS} from "../../constante.js";
 
 export default function NavBar({ user, onLogout }) {
     const navigate = useNavigate();
@@ -23,14 +23,14 @@ export default function NavBar({ user, onLogout }) {
 
     const navigationByRole = {
         ADMIN: [
-            { label: "Suivi d'activité", icon: "▥", path: "/analytics" },
+            { label: "Suivi de l'activité", icon: "▥", path: ROUTE_ANALYTICS },
             { label: "Établissements", icon: "▣", path: ROUTE_BARS },
             { label: "Entrepôt", icon: "▤", path: "/stock" },
             { label: "Catalogue", icon: "🍺", path: ROUTE_BEERS },
             { label: "RH & Équipe", icon: "♙", path: "/rh" }
         ],
         GERANT: [
-            { label: "Suivi d'activité", icon: "▥", path: "/analytics" },
+            { label: "Suivi de l'activité", icon: "▥", path: ROUTE_ANALYTICS },
             { label: "Établissements", icon: "▣", path: ROUTE_BARS },
             { label: "Entrepôt", icon: "▤", path: "/stock" },
             { label: "Catalogue", icon: "🍺", path: ROUTE_BEERS },

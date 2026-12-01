@@ -32,3 +32,5 @@ export const ROUTE_SIGNUP = "/signup";
 export const ROUTE_DASHBOARD = "/dashboard";
 export const ROUTE_ANALYTICS = "/analytics";
 export const ROUTE_RH = "/rh";
+
+export const ROUTE_ANALYTICS_ESTABLISHMENTS = "/analytics/etablissements";

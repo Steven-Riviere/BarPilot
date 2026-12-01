@@ -11,7 +11,8 @@ export async function globalIncome(req, res) {
 
 export async function incomeByBar(req, res) {
     try {
-        const data = await service.getIncomeByBar();
+        const { start, end } = req.query;
+        const data = await service.getIncomeByBar(start, end);
         res.json(data);
     } catch (err) {
         res.status(500).json({ error: err.message });
